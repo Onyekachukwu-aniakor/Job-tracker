@@ -146,25 +146,30 @@ Not implemented from the mockups, because there's no data for them: offer equity
 
 ## Deploying (Vercel)
 
-1. **Database**: dev and production currently share the one Neon `main` branch. Run `npm run migrate` (from the root or `server/`) before deploying any change that adds a migration. To test without touching real data, create a Neon branch (`neon checkout test --create` in `server/`) and point `DATABASE_URL` at it.
-2. **Server project** (root directory `server/`): set these environment variables:
-   - `DATABASE_URL` (pooled)
-   - `JWT_SECRET`: a new random value, not the dev one
-   - `CLIENT_URL`: the deployed frontend URL, used for reset links and CORS
-   - `RESEND_API_KEY`
-   - `EMAIL_FROM`: an address on a domain verified in Resend. `onboarding@resend.dev` only delivers to the Resend account owner, so testers wouldn't get reset emails.
-   - `NODE_ENV=production`
-   - `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`: the Neon storage credentials. Copy them from `server/.env`, or for a separate production credential run `neon credentials create --scope storage:read --scope storage:write --name job-tracker-prod` in `server/`. Add `STORAGE_BUCKET` only if the bucket isn't `cover-letters`.
-   - After the frontend is deployed, run `npm run storage:cors -- https://<client-url>` in `server/` so browsers on that site can upload. It keeps `http://localhost:5173` as long as `CLIENT_URL` in `server/.env` is still localhost.
-3. **Client project** (root directory `client/`):
-   - Replace `REPLACE-WITH-YOUR-API-PROJECT` in `client/vercel.json` with the server project's domain. Every `/api` call depends on it.
-   - Leave `VITE_API_URL` unset.
-   - The second rewrite sends all other paths to `index.html` for client-side routing (deep links and reset links).
+**Live:** web app https://ai-job-tracker-beige.vercel.app (Vercel project `ai-job-tracker`, root `client/`); API https://ai-job-tracker-api.vercel.app (project `ai-job-tracker-api`, root `server/`), both on the Hobby team `onyekachukwu-aniakors-projects`. Both folders are linked with the Vercel CLI (`.vercel/` is git-ignored) and deploy with `vercel deploy --prod` run inside each folder. Git pushes do **not** deploy (no `vercel git connect` yet).
+
+1. **Database**: dev and production share the one Neon `main` branch, and its `cover-letters` bucket. Run `npm run migrate` (from the root or `server/`) before deploying any change that adds a migration. To test without touching real data, create a Neon branch (`neon checkout test --create` in `server/`) and point `DATABASE_URL` at it.
+2. **API project** (`server/`):
+   - `server/vercel.json` sets `"framework": "express"`. Without it a CLI-created project builds nothing and every route returns 404. Vercel finds the app at `src/index.js` (default export).
+   - Production env vars (already set):
+     - `NODE_ENV=production`
+     - `DATABASE_URL` (pooled)
+     - `JWT_SECRET` (its own random value, not the dev one)
+     - `JWT_EXPIRES_IN`
+     - `CLIENT_URL=https://ai-job-tracker-beige.vercel.app`
+     - `RESEND_API_KEY`, `EMAIL_FROM`
+     - `PASSWORD_RESET_TTL_MINUTES`
+     - `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`, `STORAGE_BUCKET`
+   - Change one with `vercel env add NAME --environment production --force` in `server/` (pipe the value through stdin), then redeploy.
+   - `EMAIL_FROM` is still `onboarding@resend.dev`, which only delivers to the Resend account owner. Testers get reset emails only after a domain is verified in Resend and `EMAIL_FROM` uses it. A Gmail address can't be a sender.
+   - If the web app's URL changes: update `CLIENT_URL`, redeploy the API, and run `npm run storage:cors -- https://<new-url>` in `server/` so browsers there can upload.
+3. **Web app project** (`client/`): `client/vercel.json` sets `"framework": "vite"` and rewrites `/api/*` to the API project's domain, so the login cookie stays first-party. Every API call depends on that rewrite. Leave `VITE_API_URL` unset. The second rewrite sends all other paths to `index.html` for client-side routing (deep links and reset links).
 4. **Smoke test after deploying**:
-   - `GET <client-url>/api/health` should return `{"status":"ok","database":"connected"}`.
+   - `GET <client-url>/api/health` should return `{"status":"ok","database":"connected","features":{"cover_letter_files":true}}`.
    - Sign up, add a job, then reload a deep link such as `/jobs/<id>`.
-   - Request a password reset and open the emailed link. Another browser that was logged in should be sent to the login page.
-   - Upload a PDF on a job, download it, replace it with a DOCX, remove it, then delete a job that has a file and check the bucket is empty (`neon bucket object list cover-letters` in `server/`).
+   - Upload a PDF on a job, download it, remove it.
+   - Log out and back in.
+   - Request a password reset and open the emailed link (only reaches the Resend account owner until a domain is verified). Another browser that was logged in should be sent to the login page.
 
 ## Gotchas
 
