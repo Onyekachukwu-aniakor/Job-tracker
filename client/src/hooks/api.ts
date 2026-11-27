@@ -6,6 +6,7 @@ import { COVER_LETTER_MAX_BYTES, COVER_LETTER_TYPES } from '@/lib/constants';
 import { todayISO } from '@/lib/format';
 import type {
   CompanyDetail,
+  CoverLetterUploadResult,
   CompanyInput,
   CompanyListItem,
   Company,
@@ -354,8 +355,10 @@ export function useUploadCoverLetter() {
       await putWithProgress(data.upload_url, file, data.headers, onProgress).catch(() => {
         throw new UserError('The upload didn’t finish. Check your connection and try again.');
       });
-      // 3. Attach it to the job (the API checks the stored file's size and type).
-      await api.put(`/jobs/${jobId}/cover-letter/file`, { pathname: data.pathname, file_name: file.name });
+      // 3. Attach it to the job. The API checks the stored file's size and type, reads its
+      //    text, and fills the job's letter text with it when that text is empty.
+      return (await api.put<CoverLetterUploadResult>(`/jobs/${jobId}/cover-letter/file`, { pathname: data.pathname, file_name: file.name }))
+        .data;
     },
     onSuccess: () => refreshData(qc),
   });

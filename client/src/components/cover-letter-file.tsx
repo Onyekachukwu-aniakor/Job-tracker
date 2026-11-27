@@ -15,8 +15,10 @@ import {
   coverLetterFileUrl,
   useFeatures,
   useRemoveCoverLetterFile,
+  useUpdateJob,
   useUploadCoverLetter,
 } from '@/hooks/api';
+import type { CoverLetterUploadResult } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 
@@ -27,12 +29,37 @@ const formatSize = (bytes: number) =>
 
 const fileKind = (name: string) => (name.toLowerCase().endsWith('.docx') ? 'DOCX' : 'PDF');
 
+/**
+ * Tells the user what happened to the file's text after an upload:
+ * - the empty letter text was filled in from the file;
+ * - the letter already had text, which was kept (with a button to replace it);
+ * - no text could be read (scanned PDFs are only images).
+ */
+export function announceText(done: string, result: CoverLetterUploadResult, replace: (text: string) => void) {
+  const text = result.extracted_text;
+  if (result.cover_letter_filled) {
+    toast.success(done, { description: 'The letter text was filled in from the file.' });
+  } else if (text) {
+    toast.success(done, {
+      description: 'Your existing letter text was kept.',
+      action: { label: 'Replace text', onClick: () => replace(text) },
+      duration: 10_000,
+    });
+  } else {
+    toast.success(done, {
+      description: 'Its text couldn’t be read (scanned PDFs are images), so paste the letter if you want it searchable.',
+      duration: 8_000,
+    });
+  }
+}
+
 export function CoverLetterFile({
   jobId,
   fileName,
   hasFile,
   pending,
   onPendingChange,
+  onTextRead,
   className,
 }: {
   jobId?: string;
@@ -40,10 +67,13 @@ export function CoverLetterFile({
   hasFile?: boolean;
   pending?: File | null;
   onPendingChange?: (file: File | null) => void;
+  /** Handle the file's text and the success message yourself (the job form fills its own textarea). */
+  onTextRead?: (result: CoverLetterUploadResult, doneMessage: string) => void;
   className?: string;
 }) {
   const { data: features, isPending: featuresLoading } = useFeatures();
   const upload = useUploadCoverLetter();
+  const update = useUpdateJob();
   const remove = useRemoveCoverLetterFile();
   const input = useRef<HTMLInputElement>(null);
   const [progress, setProgress] = useState<number | null>(null);
@@ -62,7 +92,18 @@ export function CoverLetterFile({
     upload.mutate(
       { jobId, file, onProgress: setProgress },
       {
-        onSuccess: () => toast.success(hasFile ? 'Cover letter file replaced' : 'Cover letter file uploaded'),
+        onSuccess: (result) => {
+          const done = hasFile ? 'Cover letter file replaced' : 'Cover letter file uploaded';
+          if (onTextRead) return onTextRead(result, done);
+          // mutateAsync, not mutate: the button is clicked later, from the toast, and
+          // mutate's own callbacks are skipped if this component has re-mounted since.
+          announceText(done, result, (text) =>
+            update
+              .mutateAsync({ id: jobId, cover_letter: text })
+              .then(() => toast.success('Letter text replaced with the file’s text'))
+              .catch((err) => toast.error(getErrorMessage(err))),
+          );
+        },
         onError: (err) => toast.error(getErrorMessage(err, 'Upload failed. Please try again.')),
         onSettled: () => setProgress(null),
       },
@@ -194,7 +235,9 @@ export function CoverLetterFile({
           <span className="text-sm font-bold">
             Upload the file you sent <span className="font-normal text-sand-700">(optional)</span>
           </span>
-          <span className="text-[13px] text-sand-800">Drop a PDF or DOCX here, or click to choose. Up to 7 MB.</span>
+          <span className="text-[13px] text-sand-800">
+            Drop a PDF or DOCX here, or click to choose. Up to 7 MB. Its text fills in an empty letter.
+          </span>
         </span>
       )}
     </button>

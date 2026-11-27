@@ -66,6 +66,12 @@ export async function headFile(key) {
   }
 }
 
+/** The file's bytes (used to read a cover letter's text after upload). */
+export async function getFileBytes(key) {
+  const res = await requireStorage().send(new GetObjectCommand({ Bucket, Key: key }));
+  return res.Body.transformToByteArray();
+}
+
 /** A short-lived private download link that saves the file under its original name. */
 export async function signedDownloadUrl(key, fileName) {
   const ascii = fileName.replace(/[^\x20-\x7e]/g, '_').replace(/["\\]/g, '');

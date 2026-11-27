@@ -8,7 +8,9 @@
 //   2. The browser PUTs the file straight to storage.
 //   3. PUT /api/jobs/:id/cover-letter/file { pathname, file_name }: we check the
 //      key is in that job's folder and the stored file's size and type, then
-//      save it on the job (and delete the file it replaces).
+//      save it on the job (and delete the file it replaces). We also read the
+//      file's text: it fills the job's cover letter text when that is empty,
+//      and is returned so the UI can offer to replace existing text.
 // Download: GET .../file checks ownership and redirects to a 5-minute signed link.
 import crypto from 'node:crypto';
 import { sql } from '../config/db.js';
@@ -16,12 +18,14 @@ import { COVER_LETTER_MAX_BYTES, COVER_LETTER_TYPES } from '../config/constants.
 import {
   coverLetterPrefix,
   deleteFiles,
+  getFileBytes,
   headFile,
   requireStorage,
   signedDownloadUrl,
   signedUploadUrl,
 } from '../config/storage.js';
 import { HttpError, notFound } from '../utils/httpError.js';
+import { extractCoverLetterText } from '../utils/extractText.js';
 
 async function findOwnedJob(jobId, userId) {
   const [job] = await sql`
@@ -73,16 +77,32 @@ export async function attachFile(req, res) {
     throw new HttpError(400, 'Cover letters must be PDF or DOCX files up to 7 MB');
   }
 
+  // A file whose text can't be read (e.g. a scanned PDF) is still attached.
+  const text = await extractCoverLetterText(await getFileBytes(pathname), file.contentType);
+
+  // Fill the letter text only when it's empty: never overwrite what the user wrote.
   const [updated] = await sql`
-    UPDATE jobs SET cover_letter_file_path = ${pathname}, cover_letter_file_name = ${file_name}
+    UPDATE jobs SET
+      cover_letter_file_path = ${pathname},
+      cover_letter_file_name = ${file_name},
+      cover_letter = CASE
+        WHEN ${text}::text IS NOT NULL AND coalesce(btrim(cover_letter), '') = '' THEN ${text}::text
+        ELSE cover_letter
+      END
     WHERE id = ${id} AND user_id = ${req.user.id}
-    RETURNING cover_letter_file_name`;
+    RETURNING cover_letter_file_name, (cover_letter IS NOT DISTINCT FROM ${text}::text) AS letter_matches`;
   if (!updated) throw notFound('Job');
 
   if (job.cover_letter_file_path && job.cover_letter_file_path !== pathname) {
     await deleteFiles([job.cover_letter_file_path]);
   }
-  res.json({ file: { name: updated.cover_letter_file_name, size: file.size, content_type: file.contentType } });
+  res.json({
+    file: { name: updated.cover_letter_file_name, size: file.size, content_type: file.contentType },
+    // extracted_text: null when no text could be read.
+    // cover_letter_filled: the letter text now holds the file's text.
+    extracted_text: text,
+    cover_letter_filled: text !== null && updated.letter_matches,
+  });
 }
 
 // GET /api/jobs/:id/cover-letter/file: redirects to a short-lived signed link

@@ -269,3 +269,12 @@ export type JobInput = Partial<
 export type CompanyInput = Partial<Omit<Company, 'id'>>;
 export type ContactInput = Partial<Omit<Contact, 'id'>>;
 export type InterviewInput = Partial<Omit<Interview, 'id' | 'job_id'>>;
+
+/** PUT /api/jobs/:id/cover-letter/file */
+export interface CoverLetterUploadResult {
+  file: { name: string; size: number; content_type: string };
+  /** The file's text, or null when none could be read (e.g. a scanned PDF). */
+  extracted_text: string | null;
+  /** True when the job's letter text was empty and now holds the file's text. */
+  cover_letter_filled: boolean;
+}

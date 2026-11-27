@@ -484,6 +484,11 @@ function CoverLetterTab({ job }: { job: JobDetail }) {
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(job.cover_letter ?? '');
   const update = useUpdateJob();
+  // Start from the current letter: an upload may have filled it since this tab opened.
+  const startEditing = () => {
+    setText(job.cover_letter ?? '');
+    setEditing(true);
+  };
   const save = () =>
     update.mutate(
       { id: job.id, cover_letter: text.trim() || null },
@@ -525,7 +530,7 @@ function CoverLetterTab({ job }: { job: JobDetail }) {
             >
               <Copy strokeWidth={2.75} />
             </Button>
-            <Button variant="secondary" size="icon-sm" className="bg-surface" aria-label="Edit cover letter" onClick={() => setEditing(true)}>
+            <Button variant="secondary" size="icon-sm" className="bg-surface" aria-label="Edit cover letter" onClick={startEditing}>
               <Pencil strokeWidth={2.75} />
             </Button>
           </div>
@@ -536,7 +541,7 @@ function CoverLetterTab({ job }: { job: JobDetail }) {
           icon={FileText}
           title="No cover letter saved"
           description="Paste the letter you sent so you can see exactly what they read."
-          action={<Button onClick={() => setEditing(true)}>Add cover letter</Button>}
+          action={<Button onClick={startEditing}>Add cover letter</Button>}
         />
       )}
       <CoverLetterFile jobId={job.id} fileName={job.cover_letter_file_name} hasFile={job.has_cover_letter_file} />

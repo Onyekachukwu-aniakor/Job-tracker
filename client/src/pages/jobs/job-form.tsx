@@ -6,7 +6,8 @@ import { ArrowLeft, CalendarClock, Info, Link2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { useCreateJob, useCreateNote, useJob, useUpdateJob, useUploadCoverLetter } from '@/hooks/api';
-import { CoverLetterFile } from '@/components/cover-letter-file';
+import { announceText, CoverLetterFile } from '@/components/cover-letter-file';
+import type { CoverLetterUploadResult } from '@/lib/types';
 import { getErrorMessage, getFieldErrors } from '@/lib/api';
 import {
   JOB_SOURCES,
@@ -154,6 +155,21 @@ export default function JobFormPage() {
     if (errors[key]) setErrors(({ [key]: _omit, ...rest }) => rest);
   };
 
+  // Editing: the file uploads straight away, so put its text in this form's text box
+  // (otherwise saving the form would write the old, empty box back).
+  const onFileTextRead = (result: CoverLetterUploadResult, done: string) => {
+    const text = result.extracted_text;
+    if (text && !form.cover_letter.trim()) {
+      set('cover_letter', text);
+      toast.success(done, { description: 'The letter text below was filled in from the file.' });
+    } else {
+      announceText(done, { ...result, cover_letter_filled: false }, (t) => {
+        set('cover_letter', t);
+        toast.success('Letter text replaced. Save to keep it.');
+      });
+    }
+  };
+
   const setStatus = (status: JobStatus) =>
     setForm((f) => ({
       ...f,
@@ -208,17 +224,29 @@ export default function JobFormPage() {
     try {
       const job = isEdit ? await updateJob.mutateAsync({ id: id!, ...payload }) : await createJob.mutateAsync(payload);
       if (!isEdit && form.first_note.trim()) await createNote.mutateAsync({ jobId: job.id, note: form.first_note.trim() });
+      const done = isEdit ? 'Job updated' : `${job.job_title} added to ${job.applied_status}`;
       if (!isEdit && pendingFile) {
+        let result;
         try {
-          await uploadFile.mutateAsync({ jobId: job.id, file: pendingFile });
+          result = await uploadFile.mutateAsync({ jobId: job.id, file: pendingFile });
         } catch (err) {
           // The job is saved; send them where they can retry the file.
           toast.error(`Job saved, but the file didn’t upload: ${getErrorMessage(err, 'please try again')}`);
           navigate(`/jobs/${job.id}?tab=cover-letter`);
           return;
         }
+        // An empty letter was filled from the file; typed text is kept, with an offer to replace it.
+        // mutateAsync: by the time the toast's button is clicked, this page has unmounted.
+        announceText(done, result, (text) =>
+          updateJob
+            .mutateAsync({ id: job.id, cover_letter: text })
+            .then(() => toast.success('Letter text replaced with the file’s text'))
+            .catch((err) => toast.error(getErrorMessage(err))),
+        );
+        navigate(`/jobs/${job.id}?tab=cover-letter`);
+        return;
       }
-      toast.success(isEdit ? 'Job updated' : `${job.job_title} added to ${job.applied_status}`);
+      toast.success(done);
       navigate(`/jobs/${job.id}`, { replace: isEdit });
     } catch (err) {
       const fields = getFieldErrors(err);
@@ -460,6 +488,7 @@ export default function JobFormPage() {
                 jobId={id}
                 fileName={existing?.cover_letter_file_name}
                 hasFile={existing?.has_cover_letter_file}
+                onTextRead={onFileTextRead}
                 className="bg-background"
               />
             ) : (
