@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-89586127-4103-4f62-8b0c-a49b7de6bd8d/styles.css">
+<link rel="stylesheet" href="responsive.css">
+<script src="_ds/organic-89586127-4103-4f62-8b0c-a49b7de6bd8d/_ds_bundle.js"></script>
+<style>body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)}a{color:var(--color-accent-700)}a:hover{color:var(--color-accent-800)}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+  <header class="nav" data-r="pad" style="padding:18px 36px;flex-wrap:wrap">
+    <span class="nav-brand" style="display:flex;align-items:center;gap:10px;font-size:22px"><span style="width:28px;height:28px;border-radius:50%;background:var(--color-accent-2);display:inline-block;position:relative"><span style="position:absolute;width:14px;height:14px;border-radius:50% 0 50% 50%;background:var(--color-accent);right:-3px;top:-3px"></span></span>Sprig</span>
+    <a href="#" aria-current="page">Board</a>
+    <a href="#">Interview prep</a>
+    <a href="#">Resume</a>
+    <button class="btn btn-primary" onClick="{{ openAdd }}" style="white-space:nowrap;flex:none;padding:9px 18px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add a job
+    </button>
+    <span style="width:36px;height:36px;border-radius:50%;background:var(--color-accent-2-200);color:var(--color-accent-2-800);display:grid;place-items:center;font-weight:700;font-size:14px">M</span>
+  </header>
+
+  <main data-r="pad" style="padding:12px 36px 48px;display:flex;flex-direction:column;gap:28px;flex:1;min-width:0">
+    <section data-r="cols" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:end">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <h1 data-r="h1" style="font-family:var(--font-heading);font-weight:400;font-size:44px;line-height:1.05;margin:0;text-wrap:pretty">Good afternoon, Maya.</h1>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:var(--color-neutral-700);max-width:44ch;text-wrap:pretty">{{ summaryLine }}</p>
+      </div>
+      <sc-if value="{{ showNudges }}" hint-placeholder-val="{{ true }}">
+      <div style="background:var(--color-accent-2-100);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-2-800)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>This week, Sprig suggests
+        </div>
+        <sc-for list="{{ nudges }}" as="n" hint-placeholder-count="3">
+          <button onClick="{{ n.onClick }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:999px;background:var(--color-bg)" style-hover="background:var(--color-accent-2-200)">
+            <span style="width:8px;height:8px;border-radius:50%;background:{{ n.dot }};flex:none"></span>
+            <span style="font-size:14px;flex:1">{{ n.text }}</span>
+            <span style="font-size:12px;color:var(--color-accent-2-800);font-weight:600">{{ n.when }}</span>
+          </button>
+        </sc-for>
+      </div>
+      </sc-if>
+    </section>
+
+    <section style="display:grid;grid-template-columns:repeat(4,minmax(250px,1fr));gap:18px;overflow-x:auto;padding-bottom:8px;align-items:start">
+      <sc-for list="{{ columns }}" as="col" hint-placeholder-count="4">
+        <div onDragOver="{{ col.onDragOver }}" onDrop="{{ col.onDrop }}" onDragLeave="{{ col.onDragLeave }}" style="background:{{ col.bg }};border-radius:calc(var(--radius-lg) * 1.15);padding:14px;display:flex;flex-direction:column;gap:12px;min-height:420px;transition:background .15s">
+          <div style="display:flex;align-items:center;gap:10px;padding:4px 6px 2px">
+            <span style="width:12px;height:12px;border-radius:50%;background:{{ col.color }}"></span>
+            <h2 style="font-family:var(--font-heading);font-weight:400;font-size:20px;margin:0">{{ col.label }}</h2>
+            <span style="margin-left:auto;font-size:13px;font-weight:700;color:var(--color-neutral-700);background:var(--color-bg);border-radius:999px;padding:2px 10px">{{ col.count }}</span>
+          </div>
+          <sc-for list="{{ col.jobs }}" as="job" hint-placeholder-count="2">
+            <div draggable="true" onDragStart="{{ job.onDragStart }}" onClick="{{ job.onOpen }}" style="cursor:grab;background:var(--color-bg);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:{{ job.shadow }};outline:{{ job.outline }};outline-offset:2px" style-hover="box-shadow:var(--shadow-md)">
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--font-heading);font-size:17px;background:{{ job.logoBg }};color:{{ job.logoFg }}">{{ job.initial }}</span>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                  <span style="font-weight:700;font-size:15px;line-height:1.25;text-wrap:pretty">{{ job.role }}</span>
+                  <span style="font-size:13px;color:var(--color-neutral-700)">{{ job.company }} · {{ job.location }}</span>
+                </div>
+                <sc-if value="{{ showMatch }}" hint-placeholder-val="{{ true }}">
+                  <span title="Match with your resume" style="width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient({{ job.ringColor }} {{ job.matchDeg }}, var(--color-neutral-200) 0)">
+                    <span style="width:31px;height:31px;border-radius:50%;background:var(--color-bg);display:grid;place-items:center;font-size:12px;font-weight:700">{{ job.match }}</span>
+                  </span>
+                </sc-if>
+              </div>
+              <sc-if value="{{ showDetails }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span class="tag tag-neutral">{{ job.salary }}</span>
+                  <span style="font-size:12px;color:var(--color-neutral-700);margin-left:auto">{{ job.ago }}</span>
+                </div>
+                <sc-if value="{{ job.hasNext }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-accent-800);background:var(--color-accent-100);border-radius:999px;padding:6px 12px">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ job.next }}
+                  </div>
+                </sc-if>
+              </sc-if>
+            </div>
+          </sc-for>
+          <sc-if value="{{ col.empty }}" hint-placeholder-val="{{ false }}">
+            <div style="border:2px dashed var(--color-divider);border-radius:var(--radius-lg);padding:28px 16px;text-align:center;font-size:13px;color:var(--color-neutral-700)">Drag a card here</div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </section>
+  </main>
+
+  <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeSel }}" style="position:fixed;inset:0;background:color-mix(in srgb, var(--color-neutral-900) 22%, transparent)"></div>
+    <aside style="position:fixed;top:12px;right:12px;bottom:12px;width:min(460px,calc(100vw - 24px));background:var(--color-bg);border-radius:calc(var(--radius-lg) * 1.15);box-shadow:var(--shadow-lg);overflow-y:auto;display:flex;flex-direction:column">
+      <div style="background:var(--color-surface);padding:24px 26px 22px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-heading);font-size:21px;background:{{ sel.logoBg }};color:{{ sel.logoFg }}">{{ sel.initial }}</span>
+          <div style="display:flex;flex-direction:column;gap:2px;flex:1">
+            <span style="font-weight:700;font-size:15px">{{ sel.company }}</span>
+            <span style="font-size:13px;color:var(--color-neutral-700)">{{ sel.location }} · {{ sel.salary }}</span>
+          </div>
+          <button class="btn btn-ghost btn-icon" onClick="{{ closeSel }}" aria-label="Close" style="white-space:nowrap;flex:none;width:38px;height:38px;padding:0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <h2 style="font-family:var(--font-heading);font-weight:400;font-size:30px;line-height:1.1;margin:0;text-wrap:pretty">{{ sel.role }}</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <sc-for list="{{ stageOpts }}" as="s" hint-placeholder-count="4">
+            <button onClick="{{ s.onClick }}" style="all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;background:{{ s.bg }};color:{{ s.fg }}">{{ s.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="padding:24px 26px;display:flex;flex-direction:column;gap:26px">
+        <div style="display:flex;gap:18px;align-items:center">
+          <span style="width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient({{ sel.ringColor }} {{ sel.matchDeg }}, var(--color-neutral-200) 0)">
+            <span style="width:68px;height:68px;border-radius:50%;background:var(--color-bg);display:grid;place-items:center;font-family:var(--font-heading);font-size:24px">{{ sel.match }}</span>
+          </span>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-2-800)">Resume match</span>
+            <p style="margin:0;font-size:14px;line-height:1.5;text-wrap:pretty">{{ sel.summary }}</p>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:13px;font-weight:700">You bring</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <sc-for list="{{ sel.matched }}" as="m" hint-placeholder-count="4"><span class="tag tag-accent-2" style="font-size:12px">{{ m }}</span></sc-for>
+          </div>
+          <span style="font-size:13px;font-weight:700;margin-top:6px">Worth addressing</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <sc-for list="{{ sel.gaps }}" as="g" hint-placeholder-count="2"><span class="tag tag-accent" style="font-size:12px">{{ g }}</span></sc-for>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700)">Ask Sprig</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ aiActions }}" as="a" hint-placeholder-count="3">
+              <button class="btn btn-secondary" onClick="{{ a.onClick }}" style="white-space:nowrap;flex:none;padding:8px 14px;font-size:13px;outline:{{ a.outline }}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>{{ a.label }}
+              </button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ aiLoading }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--color-accent-2-100);border-radius:var(--radius-lg);padding:18px;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--color-accent-2-800)">
+              {{ dots }}<span>{{ aiLoadingText }}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ aiDone }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--color-accent-2-100);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+              <span style="font-family:var(--font-heading);font-size:18px;color:var(--color-accent-2-900)">{{ aiTitle }}</span>
+              <sc-for list="{{ aiLines }}" as="line" hint-placeholder-count="3">
+                <p style="margin:0;font-size:14px;line-height:1.55;white-space:pre-wrap;text-wrap:pretty">{{ line }}</p>
+              </sc-for>
+              <div style="display:flex;gap:8px;margin-top:4px">
+                <button class="btn btn-primary" onClick="{{ copyAi }}" style="white-space:nowrap;flex:none;padding:7px 14px;font-size:13px">{{ copyLabel }}</button>
+                <button class="btn btn-ghost" onClick="{{ rerunAi }}" style="white-space:nowrap;flex:none;padding:7px 14px;font-size:13px">Try another take</button>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:13px;font-weight:700">Notes</span>
+          <textarea class="input" value="{{ sel.notes }}" onChange="{{ onNotes }}" rows="3" placeholder="Recruiter name, referral, how it felt…" style="border-radius:var(--radius-md);resize:vertical;padding:10px 14px;line-height:1.5"></textarea>
+        </div>
+      </div>
+    </aside>
+  </sc-if>
+
+  <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="dialog-backdrop" onClick="{{ closeAdd }}" style="z-index:10">
+      <div class="dialog" onClick="{{ stop }}" style="width:min(500px,100%);padding:26px;gap:18px">
+        <h2 class="dialog-title" style="font-family:var(--font-heading);font-weight:400;font-size:28px;margin:0">{{ addTitle }}</h2>
+        <sc-if value="{{ stepUrl }}" hint-placeholder-val="{{ true }}">
+          <p style="margin:0;font-size:14px;line-height:1.5;color:var(--color-neutral-700)">Paste the link to a posting. Sprig reads it, pulls out the details and checks it against your resume.</p>
+          <div class="field">
+            <label>Job posting link</label>
+            <input class="input" value="{{ url }}" onChange="{{ onUrl }}" placeholder="https://careers.example.com/role/123">
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button class="btn btn-ghost" onClick="{{ closeAdd }}" style="white-space:nowrap;flex:none">Cancel</button>
+            <button class="btn btn-primary" onClick="{{ parseUrl }}" style="white-space:nowrap;flex:none">Read it for me</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ stepLoading }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:10px;padding:6px 0 10px">
+            <sc-for list="{{ parseSteps }}" as="p" hint-placeholder-count="3">
+              <div style="display:flex;gap:10px;align-items:center;font-size:14px;opacity:{{ p.opacity }}">
+                <span style="width:20px;height:20px;border-radius:50%;background:{{ p.bg }};display:grid;place-items:center;color:var(--color-bg);font-size:11px;font-weight:700">{{ p.mark }}</span>{{ p.text }}
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ stepReview }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:14px;align-items:center;background:var(--color-accent-2-100);border-radius:var(--radius-lg);padding:14px 16px">
+            <span style="width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--color-accent-2) 295deg, var(--color-neutral-200) 0)"><span style="width:41px;height:41px;border-radius:50%;background:var(--color-accent-2-100);display:grid;place-items:center;font-weight:700;font-size:15px">82</span></span>
+            <span style="font-size:14px;line-height:1.45;color:var(--color-accent-2-900)">Strong fit. Your design-systems work lines up; they also want hands-on prototyping in code.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="field" style="grid-column:1 / -1"><label>Role</label><input class="input" value="{{ draft.role }}" onChange="{{ onDraftRole }}"></div>
+            <div class="field"><label>Company</label><input class="input" value="{{ draft.company }}" onChange="{{ onDraftCompany }}"></div>
+            <div class="field"><label>Location</label><input class="input" value="{{ draft.location }}" onChange="{{ onDraftLocation }}"></div>
+            <div class="field" style="grid-column:1 / -1"><label>Salary range</label><input class="input" value="{{ draft.salary }}" onChange="{{ onDraftSalary }}"></div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button class="btn btn-ghost" onClick="{{ backToUrl }}" style="white-space:nowrap;flex:none">Back</button>
+            <button class="btn btn-primary" onClick="{{ confirmAdd }}" style="white-space:nowrap;flex:none">Add to Saved</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showMatch&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Board&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;comfortable&quot;,&quot;compact&quot;],&quot;default&quot;:&quot;comfortable&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Board&quot;},&quot;showNudges&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Board&quot;}}">
+const STAGES = [
+  { id: 'saved', label: 'Saved', color: 'var(--color-neutral-400)' },
+  { id: 'applied', label: 'Applied', color: 'var(--color-accent-400)' },
+  { id: 'interview', label: 'Interviewing', color: 'var(--color-accent)' },
+  { id: 'offer', label: 'Offer', color: 'var(--color-accent-2)' },
+];
+const LOGOS = [['var(--color-accent-200)', 'var(--color-accent-800)'], ['var(--color-accent-2-200)', 'var(--color-accent-2-800)'], ['var(--color-neutral-200)', 'var(--color-neutral-800)']];
+const JOBS = [
+  { id: 1, role: 'Senior Product Designer', company: 'Fernway', location: 'Remote', salary: '$150–175k', stage: 'saved', match: 86, ago: 'Saved 2d ago', next: '', summary: 'A close fit. Your marketplace and design-systems work maps to most of the posting.', matched: ['Design systems', 'Marketplaces', 'Figma', 'User research'], gaps: ['B2B pricing flows'], notes: '' },
+  { id: 2, role: 'Product Designer, Growth', company: 'Loam', location: 'Brooklyn', salary: '$130–150k', stage: 'saved', match: 64, ago: 'Saved 5d ago', next: '', summary: 'Partial fit. They lean on experimentation; your portfolio is lighter there.', matched: ['Onboarding', 'Mobile'], gaps: ['A/B testing', 'SQL', 'Lifecycle email'], notes: '' },
+  { id: 3, role: 'Design Lead', company: 'Pollen Health', location: 'Hybrid · Boston', salary: '$170–195k', stage: 'applied', match: 78, ago: 'Applied 9d ago', next: 'Follow up — no reply in 9 days', summary: 'Good fit on leadership. Healthcare compliance is new ground for you.', matched: ['Team leadership', 'Design systems', 'Accessibility'], gaps: ['HIPAA', 'Clinical workflows'], notes: 'Referred by Dana K.' },
+  { id: 4, role: 'UX Designer', company: 'Tidewater', location: 'Remote', salary: '$120–140k', stage: 'applied', match: 71, ago: 'Applied 3d ago', next: '', summary: 'Solid fit. Mostly execution work, which you have plenty of.', matched: ['Prototyping', 'Usability testing', 'Figma'], gaps: ['Data viz'], notes: '' },
+  { id: 5, role: 'Senior Designer, Platform', company: 'Orchard', location: 'San Francisco', salary: '$165–190k', stage: 'interview', match: 91, ago: 'Panel Thu, 2pm', next: 'Prep for portfolio panel Thursday', summary: 'Excellent fit. Nearly every requirement shows up in your last two roles.', matched: ['Design systems', 'Developer tools', 'Prototyping in code', 'Mentoring'], gaps: ['Kubernetes familiarity'], notes: 'Hiring manager: Priya. Asked about tokens migration.' },
+  { id: 6, role: 'Product Designer', company: 'Meadowlark', location: 'Remote', salary: '$140–160k', stage: 'interview', match: 74, ago: 'Recruiter call done', next: '', summary: 'Good fit. They want more consumer social experience than you list.', matched: ['Mobile', 'Interaction design'], gaps: ['Social feeds', 'Creator tools'], notes: '' },
+  { id: 7, role: 'Staff Product Designer', company: 'Brightfield', location: 'Remote', salary: '$185k + equity', stage: 'offer', match: 88, ago: 'Offer received', next: 'Offer expires Mon, Dec 1', summary: 'Strong fit, and the scope matches the staff level you are aiming for.', matched: ['Strategy', 'Design systems', 'Cross-team leadership'], gaps: [], notes: 'Base $185k, 0.1% equity. Ask about remote stipend.' },
+];
+const AI = {
+  tailor: { label: 'Tailor my resume', loading: 'Rewriting your bullets for this role…', title: 'Three bullets to swap in',
+    lines: (j) => [`• Led the ${j.matched[0] ? j.matched[0].toLowerCase() : 'design'} effort that cut design-to-dev handoff time by 40% across 6 product teams.`, `• Shipped ${j.matched[1] ? j.matched[1].toLowerCase() : 'core'} work end to end, from research through launch, for 2M+ monthly users.`, j.gaps[0] ? `• Address ${j.gaps[0]}: mention the side project where you touched this, or note it as a learning goal in your cover letter.` : '• No obvious gaps — lead with outcomes and scope.'] },
+  email: { label: 'Draft a follow-up', loading: 'Writing a short, friendly note…', title: 'Follow-up email',
+    lines: (j) => [`Subject: Checking in — ${j.role}`, `Hi there,\n\nI applied for the ${j.role} role at ${j.company} last week and wanted to say I'm still very excited about it. My work on ${(j.matched[0] || 'design').toLowerCase()} feels like a direct match for what your team is building.\n\nHappy to share more anytime.\n\nBest,\nMaya`] },
+  prep: { label: 'Interview questions', loading: 'Thinking like the panel…', title: 'Likely questions',
+    lines: (j) => [`1. Walk us through a time ${(j.matched[0] || 'your work').toLowerCase()} changed how a team shipped.`, `2. How would you approach ${(j.gaps[0] || 'a domain you are new to').toLowerCase()} in your first 90 days?`, `3. Tell us about a decision you disagreed with at ${j.company === 'Orchard' ? 'a past job' : 'work'} and how it played out.`] },
+};
+
+class Component extends DCLogic {
+  state = { jobs: JOBS, selId: null, dragId: null, overCol: null, addOpen: false, step: 'url', url: '', parseIdx: 0, draft: {}, ai: null, copied: false };
+
+  set = (patch) => this.setState(patch);
+  updateJob = (id, patch) => this.setState(s => ({ jobs: s.jobs.map(j => j.id === id ? { ...j, ...patch } : j) }));
+
+  runAi(kind) {
+    const jobId = this.state.selId;
+    clearTimeout(this.aiT);
+    this.setState({ ai: { kind, jobId, status: 'loading' }, copied: false });
+    this.aiT = setTimeout(() => this.setState(s => s.ai && s.ai.jobId === jobId ? { ai: { ...s.ai, status: 'done' } } : null), 1300);
+  }
+
+  parse() {
+    this.setState({ step: 'loading', parseIdx: 0 });
+    [1, 2, 3].forEach(i => setTimeout(() => this.setState({ parseIdx: i }), i * 650));
+    setTimeout(() => this.setState({ step: 'review', draft: { role: 'Principal Designer, Design Systems', company: 'Wren & Co', location: 'Remote (US)', salary: '$175–205k' } }), 2300);
+  }
+
+  componentWillUnmount() { clearTimeout(this.aiT); }
+
+  renderVals() {
+    const s = this.state;
+    const showMatch = this.props.showMatch ?? true;
+    const showDetails = (this.props.density ?? 'comfortable') === 'comfortable';
+    const ring = (m) => m >= 80 ? 'var(--color-accent-2)' : m >= 70 ? 'var(--color-accent-400)' : 'var(--color-neutral-400)';
+    const decorate = (j) => {
+      const [lb, lf] = LOGOS[j.id % 3];
+      return { ...j, initial: j.company[0], logoBg: lb, logoFg: lf, matchDeg: (j.match * 3.6) + 'deg', ringColor: ring(j.match), hasNext: !!j.next };
+    };
+    const columns = STAGES.map(st => {
+      const jobs = s.jobs.filter(j => j.stage === st.id).map(j => ({
+        ...decorate(j),
+        shadow: s.selId === j.id ? 'var(--shadow-md)' : 'var(--shadow-sm)',
+        outline: s.selId === j.id ? '2px solid var(--color-accent)' : 'none',
+        onOpen: () => this.setState({ selId: j.id, ai: null }),
+        onDragStart: (e) => { e.dataTransfer.effectAllowed = 'move'; this.dragId = j.id; },
+      }));
+      return {
+        ...st, jobs, count: jobs.length, empty: jobs.length === 0,
+        bg: s.overCol === st.id ? 'var(--color-accent-2-200)' : 'var(--color-surface)',
+        onDragOver: (e) => { e.preventDefault(); if (s.overCol !== st.id) this.set({ overCol: st.id }); },
+        onDragLeave: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) this.set({ overCol: null }); },
+        onDrop: (e) => { e.preventDefault(); if (this.dragId) this.updateJob(this.dragId, { stage: st.id }); this.dragId = null; this.set({ overCol: null }); },
+      };
+    });
+    const active = s.jobs.filter(j => j.stage !== 'saved').length;
+    const interviews = s.jobs.filter(j => j.stage === 'interview').length;
+    const offers = s.jobs.filter(j => j.stage === 'offer').length;
+    const summaryLine = `${active} applications in motion, ${interviews} interview${interviews === 1 ? '' : 's'}${offers ? ` and ${offers} offer${offers === 1 ? '' : 's'} on the table` : ''}. A few things could use you this week.`;
+    const open = (id, kind) => () => { this.setState({ selId: id }); if (kind) setTimeout(() => this.runAi(kind), 0); };
+    const nudges = [
+      { text: 'Reply to Brightfield before the offer expires', when: 'Mon', dot: 'var(--color-accent-2)', onClick: open(7) },
+      { text: 'Prep for the Orchard portfolio panel', when: 'Thu', dot: 'var(--color-accent)', onClick: open(5, 'prep') },
+      { text: 'Nudge Pollen Health — 9 days, no reply', when: 'Today', dot: 'var(--color-accent-400)', onClick: open(3, 'email') },
+    ];
+    const selJob = s.jobs.find(j => j.id === s.selId);
+    const sel = selJob ? decorate(selJob) : {};
+    const ai = s.ai && selJob && s.ai.jobId === selJob.id ? s.ai : null;
+    const aiDef = ai ? AI[ai.kind] : null;
+    const steps = ['Reading the posting', 'Pulling out role, pay and location', 'Comparing it with your resume'];
+    return {
+      showMatch, showDetails, showNudges: this.props.showNudges ?? true,
+      summaryLine, nudges, columns,
+      hasSel: !!selJob, sel,
+      closeSel: () => this.set({ selId: null, ai: null }),
+      stageOpts: STAGES.map(st => ({ label: st.label, bg: selJob && selJob.stage === st.id ? 'var(--color-accent)' : 'var(--color-surface)', fg: selJob && selJob.stage === st.id ? 'var(--color-bg)' : 'var(--color-text)', onClick: () => this.updateJob(selJob.id, { stage: st.id }) })),
+      aiActions: Object.entries(AI).map(([k, d]) => ({ label: d.label, outline: ai && ai.kind === k ? '2px solid var(--color-accent-2)' : 'none', onClick: () => this.runAi(k) })),
+      aiLoading: !!ai && ai.status === 'loading', aiDone: !!ai && ai.status === 'done',
+      aiLoadingText: aiDef ? aiDef.loading : '', aiTitle: aiDef ? aiDef.title : '',
+      aiLines: aiDef && selJob ? aiDef.lines(selJob) : [],
+      dots: React.createElement('span', { style: { display: 'inline-flex', gap: 4 } }, [0, 1, 2].map(i => React.createElement('span', { key: i, style: { width: 7, height: 7, borderRadius: '50%', background: 'var(--color-accent-2-600)', animation: `pulse 1s ${i * 0.15}s infinite` } }))),
+      copyLabel: s.copied ? 'Copied' : 'Copy',
+      copyAi: () => { try { navigator.clipboard.writeText(aiDef.lines(selJob).join('\n\n')); } catch (e) {} this.set({ copied: true }); },
+      rerunAi: () => ai && this.runAi(ai.kind),
+      onNotes: (e) => this.updateJob(selJob.id, { notes: e.target.value }),
+      addOpen: s.addOpen,
+      openAdd: () => this.set({ addOpen: true, step: 'url', url: '' }),
+      closeAdd: () => this.set({ addOpen: false }),
+      stop: (e) => e.stopPropagation(),
+      addTitle: s.step === 'review' ? 'Here’s what I found' : 'Add a job',
+      stepUrl: s.step === 'url', stepLoading: s.step === 'loading', stepReview: s.step === 'review',
+      url: s.url, onUrl: (e) => this.set({ url: e.target.value }),
+      parseUrl: () => this.parse(),
+      parseSteps: steps.map((t, i) => ({ text: t, opacity: i <= s.parseIdx ? 1 : 0.4, bg: i < s.parseIdx ? 'var(--color-accent-2)' : 'var(--color-neutral-300)', mark: i < s.parseIdx ? '✓' : '' })),
+      draft: s.draft,
+      onDraftRole: (e) => this.set({ draft: { ...s.draft, role: e.target.value } }),
+      onDraftCompany: (e) => this.set({ draft: { ...s.draft, company: e.target.value } }),
+      onDraftLocation: (e) => this.set({ draft: { ...s.draft, location: e.target.value } }),
+      onDraftSalary: (e) => this.set({ draft: { ...s.draft, salary: e.target.value } }),
+      backToUrl: () => this.set({ step: 'url' }),
+      confirmAdd: () => this.setState(st => {
+        const id = Math.max(...st.jobs.map(j => j.id)) + 1;
+        return { addOpen: false, jobs: [{ id, ...st.draft, stage: 'saved', match: 82, ago: 'Saved just now', next: '', summary: 'Strong fit. Your design-systems work lines up; they also want hands-on prototyping in code.', matched: ['Design systems', 'Tokens', 'Mentoring'], gaps: ['Prototyping in code'], notes: '' }, ...st.jobs] };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

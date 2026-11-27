@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-89586127-4103-4f62-8b0c-a49b7de6bd8d/styles.css">
+<link rel="stylesheet" href="responsive.css">
+<script src="_ds/organic-89586127-4103-4f62-8b0c-a49b7de6bd8d/_ds_bundle.js"></script>
+<style>body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)}a{color:var(--color-accent-700);text-decoration:none}a:hover{color:var(--color-accent-800)}</style>
+</helmet>
+<div data-r="shell" style="width:100%;max-width:1440px;margin:0 auto;min-height:100vh;display:grid;grid-template-columns:76px minmax(0,1fr);box-sizing:border-box;padding:16px;gap:24px;background:var(--color-bg)">
+  <aside data-r="rail" style="background:var(--color-text);border-radius:calc(var(--radius-lg) * 1.15);padding:20px 0;display:flex;flex-direction:column;align-items:center;gap:10px">
+    <span data-r="rail-extra" style="width:40px;height:40px;border-radius:50%;background:var(--color-accent);display:grid;place-items:center;margin-bottom:18px"><span style="width:14px;height:14px;border-radius:50%;background:var(--color-bg)"></span></span>
+    <a href="Dashboard.dc.html" title="Dashboard" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--color-neutral-400)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"></rect><rect x="14" y="3" width="7" height="5" rx="2"></rect><rect x="14" y="12" width="7" height="9" rx="2"></rect><rect x="3" y="16" width="7" height="5" rx="2"></rect></svg></a>
+    <a href="All Jobs v2.dc.html" title="All jobs" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--color-bg);color:var(--color-text)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></a>
+    <a href="Companies.dc.html" title="Companies" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--color-neutral-400)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path><path d="M16 9h2a2 2 0 0 1 2 2v10"></path><path d="M3 21h18M8 7h4M8 11h4M8 15h4"></path></svg></a>
+    <a href="Contacts.dc.html" title="Contacts" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--color-neutral-400)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"></circle><path d="M2 21a7 7 0 0 1 14 0"></path><path d="M17 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"></path></svg></a>
+    <span data-r="rail-extra" style="margin-top:auto;width:40px;height:40px;border-radius:50%;background:var(--color-accent-2-200);color:var(--color-accent-2-800);display:grid;place-items:center;font-weight:700;font-size:14px">MR</span>
+  </aside>
+
+  <main data-r="main" style="display:flex;flex-direction:column;gap:26px;min-width:0;padding:10px 16px 32px 0">
+    <div data-r="wrap" style="display:flex;align-items:center;gap:16px">
+      <div data-r="scrollx" style="display:flex;gap:4px;padding:4px;background:var(--color-surface);border-radius:999px">
+        <a href="All Jobs v2.dc.html" style="padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;color:var(--color-text)">All</a>
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+          <a href="{{ t.href }}" style="display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;color:var(--color-text);background:{{ t.bg }};box-shadow:{{ t.shadow }}"><span style="width:8px;height:8px;border-radius:50%;background:{{ t.dot }}"></span>{{ t.label }}<span style="color:var(--color-neutral-700);font-weight:400">{{ t.count }}</span></a>
+        </sc-for>
+      </div>
+      <button class="btn btn-primary" style="white-space:nowrap;flex:none;height:42px;padding:0 20px;margin-left:auto">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add job
+      </button>
+    </div>
+
+    <header data-r="stack" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;background:{{ s.tint }};border-radius:calc(var(--radius-lg) * 1.4);padding:34px 36px;position:relative;overflow:hidden">
+      <span style="position:absolute;width:300px;height:300px;border-radius:50%;background:{{ s.color }};right:-60px;top:-150px;opacity:.85"></span>
+      <span style="position:absolute;width:110px;height:110px;border-radius:50%;background:var(--color-bg);right:230px;top:-40px;opacity:.6"></span>
+      <div style="display:flex;flex-direction:column;gap:10px;position:relative">
+        <span style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-800)">{{ s.kicker }}</span>
+        <h1 data-r="h1" style="font-family:var(--font-heading);font-weight:400;font-size:60px;line-height:1;margin:0;display:flex;align-items:baseline;gap:16px">{{ s.label }}<span style="color:{{ s.countColor }}">{{ s.count }}</span></h1>
+        <p style="margin:0;font-size:16px;line-height:1.5;max-width:52ch;color:var(--color-neutral-900);text-wrap:pretty">{{ s.blurb }}</p>
+      </div>
+      <div data-r="wrap" style="display:flex;gap:10px;position:relative">
+        <sc-for list="{{ s.stats }}" as="st" hint-placeholder-count="2">
+          <div style="background:var(--color-bg);border-radius:var(--radius-lg);padding:16px 20px;display:flex;flex-direction:column;gap:4px;min-width:130px">
+            <span style="font-family:var(--font-heading);font-size:30px;line-height:1">{{ st.value }}</span>
+            <span style="font-size:12.5px;color:var(--color-neutral-800)">{{ st.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </header>
+
+    <section style="display:flex;flex-direction:column;gap:14px">
+      <h2 style="font-family:var(--font-heading);font-weight:400;font-size:24px;margin:0">{{ s.focusTitle }}</h2>
+      <div data-r="grid3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+        <sc-for list="{{ s.cards }}" as="c" hint-placeholder-count="3">
+          <div style="background:{{ c.bg }};color:{{ c.fg }};border-radius:calc(var(--radius-lg) * 1.15);padding:20px;display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;align-items:center;gap:14px">
+              <span style="width:56px;height:56px;border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:{{ c.circleBg }};color:{{ c.circleFg }}"><b style="font-family:var(--font-heading);font-weight:400;font-size:20px">{{ c.big }}</b><span style="font-size:10px;font-weight:700;margin-top:2px">{{ c.small }}</span></span>
+              <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                <span style="font-weight:700;font-size:15px;line-height:1.3">{{ c.title }}</span>
+                <span style="font-size:13px;opacity:.8">{{ c.sub }}</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:auto">
+              <span style="font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:{{ c.badgeBg }}">{{ c.badge }}</span>
+              <span style="margin-left:auto;font-size:13px;opacity:.8">{{ c.meta }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:4px">
+      <div data-r="wrap" style="display:flex;align-items:center;gap:12px;padding-bottom:10px">
+        <h2 style="font-family:var(--font-heading);font-weight:400;font-size:24px;margin:0">All {{ s.lower }}</h2>
+        <label data-r="search" style="display:flex;align-items:center;gap:10px;width:300px;height:40px;padding:0 16px;margin-left:auto;border-radius:999px;border:1.5px solid var(--color-divider);font-size:13px;color:var(--color-neutral-700);box-sizing:border-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Search in {{ s.lower }}
+        </label>
+        <span style="font-size:13px;color:var(--color-neutral-800)">Sort <b style="color:var(--color-text)">{{ s.sort }}</b></span>
+      </div>
+      <div data-r="thead" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 22px;gap:16px;padding:0 16px 8px;font-size:12px;color:var(--color-neutral-700);font-weight:600">
+        <span>Role</span><span>{{ s.colA }}</span><span>{{ s.colB }}</span><span>{{ s.colC }}</span><span></span>
+      </div>
+      <sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="5">
+        <div data-r="row" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 22px;gap:16px;align-items:center;padding:9px 16px 9px 9px;border-radius:999px;font-size:14px;background:{{ r.bg }}">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0">
+            <span style="width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--font-heading);font-size:15px;background:{{ r.logoBg }};color:{{ r.logoFg }}">{{ r.initial }}</span>
+            <div style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.role }}</span><span style="font-size:12.5px;color:var(--color-neutral-700)">{{ r.company }} · {{ r.location }}</span></div>
+          </div>
+          <span style="color:{{ r.c1Color }};font-weight:{{ r.c1Weight }}">{{ r.c1 }}</span>
+          <span data-r="hide-sm" style="color:var(--color-neutral-800)">{{ r.c2 }}</span>
+          <span data-r="hide-md" style="color:var(--color-neutral-800)">{{ r.c3 }}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-neutral-500)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+        </div>
+      </sc-for>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1000},&quot;status&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Saved&quot;,&quot;Applied&quot;,&quot;Interviewing&quot;,&quot;Offer&quot;,&quot;Rejected&quot;,&quot;Withdrawn&quot;],&quot;default&quot;:&quot;Interviewing&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+const T = 'var(--color-text)', BG = 'var(--color-bg)';
+const DOT = { Saved: 'var(--color-neutral-400)', Applied: 'var(--color-accent-300)', Interviewing: 'var(--color-accent)', Offer: 'var(--color-accent-2)', Rejected: 'var(--color-neutral-600)', Withdrawn: 'var(--color-neutral-800)' };
+const COUNT = { Saved: 12, Applied: 15, Interviewing: 6, Offer: 2, Rejected: 9, Withdrawn: 2 };
+const L = [['var(--color-accent-200)', 'var(--color-accent-800)'], ['var(--color-accent-2-200)', 'var(--color-accent-2-800)'], ['var(--color-neutral-200)', 'var(--color-neutral-800)']];
+const card = (big, small, title, sub, badge, meta) => ({ big, small, title, sub, badge, meta });
+const DATA = {
+  Saved: { kicker: 'Planning to apply', tint: 'var(--color-surface)', blurb: 'Roles you’ve bookmarked. Deadlines and planned apply dates for the next 7 days surface first.',
+    stats: [['4', 'Deadlines in 7 days'], ['3', 'Planned this week']], focusTitle: 'Coming up this week', sort: 'Deadline',
+    cards: [card('26', 'NOV', 'Senior Product Designer', 'Fernway · Remote', 'Deadline today', 'Plan Nov 27'), card('28', 'NOV', 'Design Lead', 'Pollen Health · Boston', 'Deadline in 2 days', 'Plan Nov 28'), card('2', 'DEC', 'Product Designer, Growth', 'Loam · Brooklyn', 'Deadline in 6 days', 'Plan Dec 1')],
+    cols: ['Deadline', 'Planned apply', 'Salary'],
+    rows: [['Senior Product Designer', 'Fernway', 'Remote', 'Today', 'Nov 27', '$150–175k', 1], ['Design Lead', 'Pollen Health', 'Boston', 'Nov 28', 'Nov 28', '$170–195k', 1], ['Product Designer, Growth', 'Loam', 'Brooklyn', 'Dec 2', 'Dec 1', '$130–150k', 1], ['Product Designer', 'Fieldstone', 'Denver', 'Dec 12', 'Dec 8', '$125–145k', 0], ['Senior UX Designer', 'Northwind', 'Remote', '—', 'Dec 15', '$150–170k', 0]] },
+  Applied: { kicker: 'Waiting to hear back', tint: 'var(--color-accent-100)', blurb: 'Applications that are out the door. Anything quiet for more than a week is worth a polite follow-up.',
+    stats: [['11d', 'Average wait'], ['5', 'Quiet over 7 days']], focusTitle: 'Worth a follow-up', sort: 'Applied, oldest',
+    cards: [card('16', 'DAYS', 'Product Designer', 'Halcyon · Seattle', 'No reply yet', 'Applied Nov 10'), card('9', 'DAYS', 'Design Lead', 'Pollen Health · Boston', 'Referral sent', 'Applied Nov 17'), card('8', 'DAYS', 'Senior UX Designer', 'Quarry · Remote', 'No reply yet', 'Applied Nov 18')],
+    cols: ['Applied', 'Source', 'Salary'],
+    rows: [['Product Designer', 'Halcyon', 'Seattle', 'Nov 10 · 16d', 'LinkedIn', '$130–150k', 1], ['Senior UX Designer', 'Quarry', 'Remote', 'Nov 18 · 8d', 'Company site', '$140–160k', 1], ['Design Systems Lead', 'Wren & Co', 'Remote', 'Nov 20 · 6d', 'Referral', '$175–205k', 0], ['UX Designer', 'Tidewater', 'Remote', 'Nov 23 · 3d', 'Indeed', '$120–140k', 0], ['Product Designer', 'Vesper Labs', 'New York', 'Nov 24 · 2d', 'Wellfound', '$150–170k', 0]] },
+  Interviewing: { kicker: 'In conversation', tint: 'var(--color-accent-200)', blurb: 'Roles with interviews on the calendar. Prep notes and contacts live with each job.',
+    stats: [['3', 'Interviews this week'], ['Thu', 'Next one']], focusTitle: 'Upcoming interviews', sort: 'Next interview',
+    cards: [card('27', 'NOV', 'Hiring manager call', 'Meadowlark · Product Designer', 'Video · 45 min', 'Thu 11:00 am'), card('1', 'DEC', 'Technical design review', 'Vesper Labs · Product Designer', 'Onsite · 2 hrs', 'Mon 1:30 pm'), card('3', 'DEC', 'Portfolio panel', 'Orchard · Senior Designer', 'Video · 90 min', 'Wed 2:00 pm')],
+    cols: ['Next round', 'Date', 'Contact'],
+    rows: [['Product Designer', 'Meadowlark', 'Remote', 'Hiring manager', 'Nov 27', 'Rosa Castillo', 1], ['Product Designer', 'Vesper Labs', 'New York', 'Design review', 'Dec 1', 'Kenji Ota', 1], ['Senior Designer, Platform', 'Orchard', 'San Francisco', 'Portfolio panel', 'Dec 3', 'Priya Shah', 1], ['Design Manager', 'Juniper', 'Remote', 'Final round', 'Dec 9', 'Lena Park', 0], ['Senior Designer', 'Quillon', 'Austin', 'Scheduling', '—', 'Marco Ruiz', 0]] },
+  Offer: { kicker: 'Decision time', tint: 'var(--color-accent-2-200)', blurb: 'Offers on the table. Compare the numbers side by side and keep an eye on response dates.',
+    stats: [['$185k', 'Highest base'], ['Mon', 'First deadline']], focusTitle: 'Your offers', sort: 'Respond by',
+    cards: [card('$185k', 'BASE', 'Staff Product Designer', 'Brightfield · Remote', 'Respond by Dec 1', '0.1% equity'), card('$168k', 'BASE', 'Senior UX Designer', 'Northwind · Remote', 'Respond by Dec 5', '$15k bonus')],
+    cols: ['Base salary', 'Respond by', 'Source'],
+    rows: [['Staff Product Designer', 'Brightfield', 'Remote', '$185k', 'Mon, Dec 1', 'LinkedIn', 1], ['Senior UX Designer', 'Northwind', 'Remote', '$168k', 'Fri, Dec 5', 'Recruiter', 0]] },
+  Rejected: { kicker: 'Closed by the company', tint: 'var(--color-neutral-200)', blurb: 'Not every door opens. Seeing where things ended helps you tune the next application.',
+    stats: [['5', 'After applying'], ['4', 'After interviews']], focusTitle: 'Where it ended', sort: 'Most recent',
+    cards: [card('5', 'JOBS', 'Rejected after applying', 'Mostly within 2 weeks', 'Applied stage', 'Avg 12 days'), card('3', 'JOBS', 'After first interview', 'Recruiter or HM screen', 'Interview stage', 'Avg 18 days'), card('1', 'JOB', 'After final round', 'Kestrel · Interaction Designer', 'Final round', 'Nov 21')],
+    cols: ['Stage reached', 'Closed', 'Source'],
+    rows: [['Interaction Designer', 'Kestrel', 'Austin', 'Final round', 'Nov 21', 'Company site', 1], ['Product Designer', 'Larkspur', 'Remote', 'First interview', 'Nov 14', 'LinkedIn', 0], ['UX Designer', 'Basalt', 'Portland', 'Applied', 'Nov 9', 'Indeed', 0], ['Senior Designer', 'Cobalt Health', 'Remote', 'Applied', 'Nov 2', 'LinkedIn', 0], ['Product Designer', 'Elmstead', 'Chicago', 'Recruiter screen', 'Oct 28', 'Recruiter', 0]] },
+  Withdrawn: { kicker: 'Closed by you', tint: 'var(--color-neutral-200)', blurb: 'Roles you stepped away from, with the reason kept for future reference.',
+    stats: [['2', 'This quarter'], ['1', 'After interviews']], focusTitle: 'Why you stepped away', sort: 'Most recent',
+    cards: [card('18', 'OCT', 'Senior UX Designer', 'Harbor Bank · Chicago', 'Relocation required', 'After recruiter call'), card('6', 'NOV', 'Product Designer', 'Fieldnote · Remote', 'Salary below range', 'After first interview')],
+    cols: ['Reason', 'Withdrew', 'Stage'],
+    rows: [['Product Designer', 'Fieldnote', 'Remote', 'Salary below range', 'Nov 6', 'First interview', 1], ['Senior UX Designer', 'Harbor Bank', 'Chicago', 'Relocation required', 'Oct 18', 'Recruiter call', 0]] },
+};
+class Component extends DCLogic {
+  renderVals() {
+    const key = DATA[this.props.status] ? this.props.status : 'Interviewing';
+    const d = DATA[key];
+    const dark = key === 'Rejected' || key === 'Withdrawn';
+    const s = {
+      ...d, label: key, lower: key === 'Offer' ? 'offers' : key.toLowerCase(), count: COUNT[key], color: DOT[key],
+      colA: d.cols[0], colB: d.cols[1], colC: d.cols[2],
+      countColor: dark ? 'var(--color-neutral-600)' : 'var(--color-bg)',
+      stats: d.stats.map(([value, label]) => ({ value, label })),
+      cards: d.cards.map((c, i) => ({ ...c,
+        bg: i === 0 ? T : 'var(--color-surface)', fg: i === 0 ? BG : T,
+        circleBg: i === 0 ? DOT[key] : BG, circleFg: i === 0 && !dark ? BG : T,
+        badgeBg: i === 0 ? 'var(--color-neutral-800)' : BG })),
+      rows: d.rows.map(([role, company, location, c1, c2, c3, hot], i) => ({ role, company, location, c1, c2, c3, initial: company[0],
+        logoBg: L[i % 3][0], logoFg: L[i % 3][1], bg: i % 2 ? 'transparent' : 'var(--color-surface)',
+        c1Color: hot && !dark ? 'var(--color-accent-700)' : T, c1Weight: hot ? 700 : 400 })),
+    };
+    const tabs = Object.keys(COUNT).map(label => ({ label, count: COUNT[label], dot: DOT[label], href: label + '.dc.html',
+      bg: label === key ? BG : 'transparent', shadow: label === key ? 'var(--shadow-sm)' : 'none' }));
+    return { s, tabs };
+  }
+}
+</script>
+</body>
+</html>

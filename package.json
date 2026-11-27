@@ -1,0 +1,14 @@
+{
+  "name": "ai-job-tracker",
+  "private": true,
+  "description": "Runs the API (server/) and the React app (client/) together for local development and testing.",
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix client && npm run migrate --prefix server",
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "migrate": "npm run migrate --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

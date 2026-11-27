@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-89586127-4103-4f62-8b0c-a49b7de6bd8d/styles.css">
+<link rel="stylesheet" href="responsive.css">
+<script src="_ds/organic-89586127-4103-4f62-8b0c-a49b7de6bd8d/_ds_bundle.js"></script>
+<style>body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)}a{color:var(--color-accent-700);text-decoration:none}a:hover{color:var(--color-accent-800)}</style>
+</helmet>
+<div style="width:100%;height:100vh;min-height:640px;position:relative;overflow:hidden;background:var(--color-bg)">
+  <div style="position:absolute;inset:16px;display:grid;grid-template-columns:76px minmax(0,1fr) 400px;gap:16px;filter:blur(3px);opacity:.7">
+    <div style="background:var(--color-text);border-radius:calc(var(--radius-lg) * 1.15)"></div>
+    <div style="display:flex;flex-direction:column;gap:14px;padding-top:10px">
+      <div style="height:44px;width:260px;border-radius:999px;background:var(--color-surface)"></div>
+      <div style="height:48px;width:640px;border-radius:999px;background:var(--color-surface)"></div>
+      <div style="height:42px;border-radius:999px;background:var(--color-surface)"></div>
+      <div style="height:56px;border-radius:999px;background:var(--color-surface)"></div>
+      <div style="height:56px;border-radius:999px;background:var(--color-surface);opacity:.5"></div>
+      <div style="height:56px;border-radius:999px;background:var(--color-surface)"></div>
+      <div style="height:56px;border-radius:999px;background:var(--color-surface);opacity:.5"></div>
+      <div style="height:56px;border-radius:999px;background:var(--color-surface)"></div>
+    </div>
+    <div style="background:var(--color-surface);border-radius:calc(var(--radius-lg) * 1.15)"></div>
+  </div>
+  <div style="position:absolute;inset:0;background:color-mix(in srgb, var(--color-neutral-900) 45%, transparent)"></div>
+
+  <div data-r="palette" style="position:absolute;left:50%;top:90px;transform:translateX(-50%);width:min(720px, calc(100% - 24px));background:var(--color-bg);border-radius:calc(var(--radius-lg) * 1.3);box-shadow:var(--shadow-lg);overflow:hidden;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:14px;padding:22px 24px 16px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span style="font-size:22px;font-weight:600">token</span><span style="width:2px;height:26px;background:var(--color-accent);margin-left:-12px"></span>
+      <span style="margin-left:auto;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;background:var(--color-surface)">esc</span>
+    </div>
+    <div data-r="scrollx" style="display:flex;gap:6px;padding:0 24px 16px">
+      <span style="padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--color-text);color:var(--color-bg)">Everything 9</span>
+      <span style="padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--color-surface)">Jobs 3</span>
+      <span style="padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--color-surface)">Companies 1</span>
+      <span style="padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--color-surface)">Notes 3</span>
+      <span style="padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--color-surface)">Contacts 2</span>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;padding:4px 14px 16px;max-height:calc(100vh - 230px);overflow:auto">
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700);padding:0 10px 6px">{{ g.label }}</span>
+          <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:999px;background:{{ it.bg }}">
+              <span style="width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--font-heading);font-size:15px;background:{{ it.avBg }};color:{{ it.avFg }}">{{ it.av }}</span>
+              <div style="display:flex;flex-direction:column;min-width:0;flex:1">
+                <span style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.pre }}<mark style="background:var(--color-accent-200);color:var(--color-accent-900);border-radius:3px;padding:0;box-shadow:0 0 0 2px var(--color-accent-200)">{{ it.hit }}</mark>{{ it.post }}</span>
+                <span style="font-size:12.5px;color:var(--color-neutral-700);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.sub }}</span>
+              </div>
+              <span data-r="hide-sm" style="font-size:12px;color:var(--color-neutral-700);white-space:nowrap">{{ it.meta }}</span>
+              <sc-if value="{{ it.active }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--color-bg)">↵</span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+
+    <div data-r="hide-sm" style="display:flex;align-items:center;gap:18px;padding:12px 24px;background:var(--color-surface);font-size:12px;color:var(--color-neutral-800)">
+      <span style="display:flex;align-items:center;gap:6px"><b style="padding:2px 7px;border-radius:6px;background:var(--color-bg)">↑↓</b>Move</span>
+      <span style="display:flex;align-items:center;gap:6px"><b style="padding:2px 7px;border-radius:6px;background:var(--color-bg)">↵</b>Open</span>
+      <span style="display:flex;align-items:center;gap:6px"><b style="padding:2px 7px;border-radius:6px;background:var(--color-bg)">tab</b>Switch filter</span>
+      <span style="margin-left:auto">Searching jobs, companies, notes and contacts</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:960}}">
+const A = { a: ['var(--color-accent-200)', 'var(--color-accent-800)'], s: ['var(--color-accent-2-200)', 'var(--color-accent-2-800)'], n: ['var(--color-surface)', 'var(--color-text)'] };
+const item = (av, tone, pre, hit, post, sub, meta, active) => ({ av, avBg: A[tone][0], avFg: A[tone][1], pre, hit, post, sub, meta, active: !!active, bg: active ? 'var(--color-surface)' : 'transparent' });
+class Component extends DCLogic {
+  renderVals() {
+    const groups = [
+      { label: 'Jobs', items: [
+        item('O', 's', 'Senior Designer, Platform — ', 'Token', 's team', 'Orchard · Interviewing', 'Nov 12', 1),
+        item('W', 'a', 'Design Systems Lead (', 'Token', 's)', 'Wren & Co · Applied', 'Nov 20'),
+        item('F', 'n', 'Design ', 'Token', ' Engineer', 'Fieldstone · Saved', 'Plan Dec 8') ] },
+      { label: 'Companies', items: [ item('T', 'a', '', 'Token', 'works', 'Developer tools · Remote · 1 job', '') ] },
+      { label: 'Notes', items: [
+        item('✎', 'n', 'Priya asked about the ', 'token', 's migration — bring the case study', 'Note on Senior Designer, Platform · Orchard', 'Nov 24'),
+        item('✎', 'n', 'They’re moving to design ', 'token', 's in Q1', 'Note on Design Systems Lead · Wren & Co', 'Nov 20') ] },
+      { label: 'Contacts', items: [ item('PS', 's', 'Priya Shah — mentions ', 'token', ' architecture', 'Design Director · Orchard', '') ] },
+    ];
+    return { groups };
+  }
+}
+</script>
+</body>
+</html>

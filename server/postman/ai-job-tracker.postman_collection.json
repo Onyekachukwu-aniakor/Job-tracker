@@ -1,0 +1,712 @@
+{
+  "info": {
+    "name": "AI Job Tracker API",
+    "description": "REST API for the AI Job Tracker.\n\n1. Start the server: `cd server && npm run dev`\n2. Run **Auth > Register** (or **Login**). The API sets an httpOnly `token` cookie, which Postman stores and sends automatically on later requests to localhost.\n3. Run requests top to bottom: create requests save their ids into collection variables (companyId, jobId, ...).\n\nPassword reset: with RESEND_API_KEY empty, **Forgot password** prints the reset link in the server terminal. Copy the token from that link into the `resetToken` collection variable, then run **Reset password**.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "email",
+      "value": "test@example.com"
+    },
+    {
+      "key": "password",
+      "value": "password123"
+    },
+    {
+      "key": "companyId",
+      "value": ""
+    },
+    {
+      "key": "jobId",
+      "value": ""
+    },
+    {
+      "key": "noteId",
+      "value": ""
+    },
+    {
+      "key": "interviewId",
+      "value": ""
+    },
+    {
+      "key": "contactId",
+      "value": ""
+    },
+    {
+      "key": "resetToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Forgot password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/forgot-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reset password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/reset-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"password\": \"newpassword456\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Companies",
+      "item": [
+        {
+          "name": "Create company",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) pm.collectionVariables.set('companyId', pm.response.json().company.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/companies",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_name\": \"Acme Corp\",\n  \"about\": \"Makes widgets\",\n  \"website\": \"https://acme.example\",\n  \"industry\": \"Software\",\n  \"location\": \"London\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List companies (search)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/companies?search=acme",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "companies"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "acme"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get company",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/companies/{{companyId}}"
+          }
+        },
+        {
+          "name": "Update company",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/companies/{{companyId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"industry\": \"Fintech\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "name": "Create job",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) pm.collectionVariables.set('jobId', pm.response.json().job.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/jobs",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_id\": \"{{companyId}}\",\n  \"job_title\": \"Frontend Engineer\",\n  \"job_description\": \"React, TypeScript, Tailwind\",\n  \"job_url\": \"https://jobs.example/frontend\",\n  \"job_source\": \"LinkedIn\",\n  \"applied_status\": \"Saved\",\n  \"planned_apply_date\": \"2026-11-28\",\n  \"deadline\": \"2026-11-30\",\n  \"location\": \"London\",\n  \"work_arrangement\": \"Hybrid\",\n  \"job_type\": \"Full-time\",\n  \"salary_min\": 50000,\n  \"salary_max\": 70000,\n  \"salary_period\": \"Year\",\n  \"cover_letter\": \"Dear hiring manager, ...\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List jobs (pagination, search, filter, sort)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/jobs?page=1&limit=10&search=&status=&sort=created_at&order=desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "jobs"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "10, 25 or 50"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Searches title, description, URL, location, cover letter, company, notes, contacts"
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "Saved | Applied | Interviewing | Offer | Rejected | Withdrawn"
+                },
+                {
+                  "key": "job_source",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Indeed | LinkedIn | Company website | Referral | Other"
+                },
+                {
+                  "key": "job_type",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Full-time | Part-time | Contract | Internship"
+                },
+                {
+                  "key": "work_arrangement",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Remote | Hybrid | Onsite"
+                },
+                {
+                  "key": "sort",
+                  "value": "created_at",
+                  "description": "job_title | company_name | applied_status | deadline | planned_apply_date | applied_date | created_at"
+                },
+                {
+                  "key": "order",
+                  "value": "desc",
+                  "description": "asc | desc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Job stats (tab counts + status page numbers)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/jobs/stats?date=2026-11-26",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "jobs",
+                "stats"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-11-26"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update job (offer with respond-by date)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/jobs/{{jobId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"applied_status\": \"Offer\",\n  \"offer_respond_by\": \"2026-12-01\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update job (withdrawn with reason)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/jobs/{{jobId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"applied_status\": \"Withdrawn\",\n  \"withdrawal_reason\": \"Relocation required\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get job (detail with company, contacts, interviews, notes)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/jobs/{{jobId}}"
+          }
+        },
+        {
+          "name": "Update job (mark as applied)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/jobs/{{jobId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"applied_status\": \"Applied\",\n  \"applied_date\": \"2026-11-26\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cover letter file: get upload link (503 if storage is not set up)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/jobs/{{jobId}}/cover-letter/upload",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"My letter.pdf\",\n  \"content_type\": \"application/pdf\",\n  \"size\": 48213\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Returns { upload_url, pathname, headers }: a 10-minute presigned PUT for this job, signed for exactly this type and size. Then PUT the file to upload_url with the returned Content-Type (Postman: Body > binary), and attach it with PUT /jobs/:id/cover-letter/file { pathname, file_name }."
+          }
+        },
+        {
+          "name": "Cover letter file: attach after upload",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/jobs/{{jobId}}/cover-letter/file",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pathname\": \"cover-letters/{{jobId}}/<uuid>-My-letter.pdf\",\n  \"file_name\": \"My letter.pdf\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Use the pathname returned by \"get upload link\". The API checks the stored file is a PDF/DOCX up to 7 MB."
+          }
+        },
+        {
+          "name": "Cover letter file: download (302 to a 5-minute signed link; 404 if none)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/jobs/{{jobId}}/cover-letter/file"
+          }
+        },
+        {
+          "name": "Cover letter file: remove (204)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/jobs/{{jobId}}/cover-letter/file"
+          }
+        },
+        {
+          "name": "Delete job",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/jobs/{{jobId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notes",
+      "item": [
+        {
+          "name": "Create note",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) pm.collectionVariables.set('noteId', pm.response.json().note.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/jobs/{{jobId}}/notes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Recruiter said the team is 6 people\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List notes for job",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/jobs/{{jobId}}/notes"
+          }
+        },
+        {
+          "name": "Update note",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/notes/{{noteId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Team is 7 people now\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete note",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/notes/{{noteId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interviews",
+      "item": [
+        {
+          "name": "Create interview",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) pm.collectionVariables.set('interviewId', pm.response.json().interview.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/jobs/{{jobId}}/interviews",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"interview_date\": \"2026-12-01T14:30:00Z\",\n  \"interview_type\": \"Final\",\n  \"title\": \"Portfolio panel\",\n  \"format\": \"Video\",\n  \"duration_minutes\": 90\n}"
+            }
+          }
+        },
+        {
+          "name": "List interviews for job",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/jobs/{{jobId}}/interviews"
+          }
+        },
+        {
+          "name": "Update interview",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/interviews/{{interviewId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outcome\": \"Passed\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete interview",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/interviews/{{interviewId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contacts",
+      "item": [
+        {
+          "name": "Create contact",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) pm.collectionVariables.set('contactId', pm.response.json().contact.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/contacts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_id\": \"{{companyId}}\",\n  \"job_id\": \"{{jobId}}\",\n  \"name\": \"Rita Recruiter\",\n  \"role\": \"Recruiter\",\n  \"email\": \"rita@acme.example\",\n  \"job_title\": \"Senior Recruiter\",\n  \"phone\": \"(415) 555-0142\",\n  \"last_contacted\": \"2026-11-20\",\n  \"notes\": \"Prefers email\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List contacts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/contacts?company_id={{companyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "contacts"
+              ],
+              "query": [
+                {
+                  "key": "company_id",
+                  "value": "{{companyId}}"
+                },
+                {
+                  "key": "job_id",
+                  "value": "{{jobId}}",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update contact",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/contacts/{{contactId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"Hiring manager\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete contact",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/contacts/{{contactId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search (command palette)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/search?q=acme",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "acme"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/dashboard?date=2026-11-26",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "dashboard"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2026-11-26",
+              "description": "Your local date (YYYY-MM-DD). Defaults to today in UTC."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
